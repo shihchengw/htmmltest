@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<!-- 
+  ========================================================================
+  【<!DOCTYPE html>】這行宣告告訴瀏覽器：這是一個使用最新標準的 HTML5 文件。
+  ========================================================================
+-->
+<html lang="zh-TW">
+<!-- 
+  ========================================================================
+  【<html>】這是整個網頁的「根元素」，所有網頁內容都必須寫在它裡面。
+  lang="zh-TW" 設定網頁的主要語言為繁體中文，這對 SEO 與螢幕閱讀器非常重要。
+  ========================================================================
+-->
+
+<head>
+    <!-- 
+      【<head>】這是網頁的「標頭區」，主要放置網頁的設定（中繼資料 Meta）、
+      外部樣式表（CSS）、網頁標題等，這裡的內容不會直接顯示在瀏覽器畫面中。
+    -->
+    <meta charset="UTF-8">
+    <!-- 設定網頁編碼為 UTF-8，確保繁體中文能正常顯示，不出現亂碼 -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 響應式網頁設計（RWD）的必備設定，確保網頁在手機、平板與電腦上都能完美適應螢幕寬度 -->
+    
+    <title>HTML 基礎學習樂園 | 互動式新手教學</title>
+    <!-- 顯示在瀏覽器分頁標籤上的網頁標題 -->
+
+    <!-- 載入 Tailwind CSS：一個現代、好用的 CSS 樣式庫，讓我們用 class 就能快速美化網頁 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 載入 Font Awesome 圖標庫，用來在網頁中加入漂亮的 icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 載入 Inter 字體，讓網頁英文和數字看起來更現代、精緻 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 套用全域字體 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+
+        /* 
+          這段 CSS 用於「標籤標註模式」。
+          當啟動標註時，會為各種標籤加上具有代表色系的虛線邊框與標籤提示文字。
+        */
+        .learn-mode .tag-highlight {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* 針對不同 HTML 標籤定義專屬的學習代表色 */
+        /* h1 - 藍色（主標題） */
+        .learn-mode .highlight-h1 {
+            border: 2px dashed #3b82f6 !important;
+            padding: 4px;
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        .learn-mode .highlight-h1::before {
+            content: "<h1> 頂級標題";
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background-color: #3b82f6;
+            color: white;
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* p - 綠色（段落文字） */
+        .learn-mode .highlight-p {
+            border: 2px dashed #10b981 !important;
+            padding: 4px;
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+        .learn-mode .highlight-p::before {
+            content: "<p> 段落文字";
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background-color: #10b981;
+            color: white;
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* a - 紫色（超連結） */
+        .learn-mode .highlight-a {
+            border: 2px dashed #8b5cf6 !important;
+            padding: 2px 4px;
+            background-color: rgba(139, 92, 246, 0.05);
+            display: inline-block;
+        }
+        .learn-mode .highlight-a::before {
+            content: "<a> 超連結";
+            position: absolute;
+            top: -18px;
+            left: 2px;
+            background-color: #8b5cf6;
+            color: white;
+            font-size: 9px;
+            padding: 0px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* button - 橘色（按鈕） */
+        .learn-mode .highlight-btn {
+            border: 2px dashed #f59e0b !important;
+            padding: 2px;
+            background-color: rgba(245, 158, 11, 0.05);
+        }
+        .learn-mode .highlight-btn::before {
+            content: "<button> 按鈕";
+            position: absolute;
+            top: -18px;
+            left: 2px;
+            background-color: #f59e0b;
+            color: white;
+            font-size: 9px;
+            padding: 0px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* ul/ol/li - 粉紅色（清單） */
+        .learn-mode .highlight-li {
+            border: 1px dashed #ec4899 !important;
+            padding: 2px 6px;
+            background-color: rgba(236, 72, 153, 0.05);
+            position: relative;
+        }
+        .learn-mode .highlight-li::before {
+            content: "<li> 項目";
+            position: absolute;
+            right: 4px;
+            top: 2px;
+            background-color: #ec4899;
+            color: white;
+            font-size: 8px;
+            padding: 0px 3px;
+            border-radius: 2px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* img - 藍綠色（圖片） */
+        .learn-mode .highlight-img {
+            border: 2px dashed #06b6d4 !important;
+            position: relative;
+        }
+        .learn-mode .highlight-img-container::before {
+            content: "<img> 圖片";
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background-color: #06b6d4;
+            color: white;
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 20;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+    <!-- 
+      【<body>】這是網頁的「身體區」，所有使用者在瀏覽器畫面上看得到的文字、
+      圖片、按鈕、影片、導覽列等，都必須寫在 <body> 標籤內。
+    -->
+
+    <!-- 【<header>】語意化標籤，用來定義網頁的頂部導覽列或頁首區 -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            
+            <!-- 網站標誌區 -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                    <i class="fa-solid fa-code text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        HTML 基礎學習遊樂場
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-semibold">新手專屬</span>
+                    </h1>
+                    <p class="text-xs text-slate-500">透過視覺與實作，輕鬆掌握網頁基本結構</p>
+                </div>
+            </div>
+
+            <!-- 控制面板：開啟/關閉標註模式 -->
+            <div class="flex items-center gap-3 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                <span class="text-sm font-medium text-slate-600 pl-3">
+                    <i class="fa-solid fa-eye text-indigo-500 mr-1.5"></i>
+                    標籤視覺標註
+                </span>
+                <button id="toggleLearnModeBtn" class="px-4 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold shadow hover:bg-indigo-700 transition duration-200 flex items-center gap-2">
+                    <span id="btnStatusText">已開啟</span>
+                    <i class="fa-solid fa-toggle-on text-lg" id="toggleIcon"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 【<main>】語意化標籤，用來放置網頁的「主要核心內容」 -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- 頂部引導橫幅 -->
+        <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl font-bold">HTML</div>
+            <div class="relative z-10 max-w-3xl">
+                <h2 class="text-2xl sm:text-3xl font-bold mb-3">什麼是 HTML？</h2>
+                <p class="text-indigo-100 leading-relaxed text-sm sm:text-base mb-4">
+                    HTML (HyperText Markup Language) 稱為<strong>「超文件標記語言」</strong>。它不是程式語言，而是一種<strong>標記語言</strong>。
+                    它就像是網頁的「骨架」，使用各種<strong>標籤（Tags）</strong>來定義網頁中的標題、段落、圖片、超連結等結構。
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-lg text-xs font-semibold border border-white/10 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span> 藍色代表 標題標籤
+                    </span>
+                    <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-lg text-xs font-semibold border border-white/10 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> 綠色代表 段落標籤
+                    </span>
+                    <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-lg text-xs font-semibold border border-white/10 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> 紫色代表 超連結標籤
+                    </span>
+                    <span class="px-3 py-1 bg-white/10 backdrop-blur-sm rounded-lg text-xs font-semibold border border-white/10 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> 橘色代表 按鈕標籤
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 左右雙欄版面：左側為互動式網頁元件，右側為說明與實作沙盒 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 learn-mode" id="mainContainer">
+            
+            <!-- 左欄：互動網頁展示（佔 7 欄） -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-6 relative">
+                    <div class="absolute top-4 right-4 text-xs font-mono text-slate-400">
+                        【實際網頁畫面呈現】
+                    </div>
+                    
+                    <h3 class="text-sm font-semibold text-indigo-600 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-indigo-600"></span> 
+                        網頁元件範例展示區
+                    </h3>
+
+                    <!-- 這裡開始是讓使用者學習的標準 HTML 元件結構 -->
+                    <div class="space-y-6 border border-slate-100 rounded-xl p-4 bg-slate-50/50">
+                        
+                        <!-- 標題展示 -->
+                        <div class="tag-highlight highlight-h1">
+                            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                                歡迎來到美麗的阿里山
+                            </h1>
+                        </div>
+
+                        <!-- 圖片展示 -->
+                        <div class="relative tag-highlight-container highlight-img-container">
+                            <div class="tag-highlight highlight-img rounded-xl overflow-hidden shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=800&q=80" 
+                                     alt="阿里山美麗山景" 
+                                     class="w-full h-48 object-cover hover:scale-102 transition duration-500"
+                                     onerror="this.src='https://placehold.co/800x480/3b82f6/ffffff?text=Beautiful+Mountain'">
+                            </div>
+                        </div>
+
+                        <!-- 段落與超連結展示 -->
+                        <div class="tag-highlight highlight-p">
+                            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                阿里山以日出、雲海、鐵路、森林與晚霞「五奇」著稱。這裡的千年神木參天，每到春季，漫山遍野的櫻花更是美不勝收。如果你想規劃一場森林芬多精之旅，可以參考這篇由台灣旅遊局提供的 
+                                <span class="tag-highlight highlight-a">
+                                    <a href="https://www.taiwan.net.tw" target="_blank" class="text-indigo-600 font-semibold underline hover:text-indigo-800 transition">
+                                        阿里山完整旅遊指南 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                    </a>
+                                </span>
+                                ，裡面有最詳細的交通與住宿資訊。
+                            </p>
+                        </div>
+
+                        <!-- 清單展示 -->
+                        <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">阿里山推薦必遊景點 (無序清單 &lt;ul&gt; 與 &lt;li&gt;)</h4>
+                            <!-- 【<ul>】與【<li>】這組標籤用來呈現「沒有順序關係的項目清單」，前面會顯示預設的圓點 -->
+                            <ul class="space-y-2 text-slate-700 text-sm">
+                                <li class="flex items-center gap-2 tag-highlight highlight-li rounded-lg">
+                                    <span class="text-emerald-500 font-bold">✔</span> 祝山觀日樓（賞絕美日出首選）
+                                </li>
+                                <li class="flex items-center gap-2 tag-highlight highlight-li rounded-lg">
+                                    <span class="text-emerald-500 font-bold">✔</span> 姊妹潭（清幽動人的森林水潭）
+                                </li>
+                                <li class="flex items-center gap-2 tag-highlight highlight-li rounded-lg">
+                                    <span class="text-emerald-500 font-bold">✔</span> 阿里山森林神木群步道
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- 按鈕互動區 -->
+                        <div class="flex flex-wrap gap-4 items-center pt-2">
+                            <div class="tag-highlight highlight-btn inline-block">
+                                <button onclick="handleButtonClick()" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold rounded-lg shadow-md hover:from-amber-600 hover:to-amber-700 active:scale-95 transition duration-150 flex items-center gap-2">
+                                    <i class="fa-regular fa-thumbs-up"></i>
+                                    點我為阿里山點讚！
+                                </button>
+                            </div>
+                            
+                            <!-- 互動點讚計數器（點擊按鈕後會觸發 JS 來改變這行文字） -->
+                            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full" id="likeCounter">
+                                <i class="fa-solid fa-heart text-red-500 mr-1 animate-pulse"></i> 已經有 128 人點讚
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 語意化結構樹（視覺化輔助說明） -->
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
+                    <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-sitemap text-indigo-600"></i>
+                        這個網頁結構的「DOM 樹狀圖」
+                    </h3>
+                    <div class="font-mono text-xs bg-slate-900 text-slate-300 p-4 rounded-xl overflow-x-auto space-y-2">
+                        <div>&lt;html&gt; <span class="text-slate-500">// 整個網頁的最外層</span></div>
+                        <div class="pl-4">&lt;head&gt; <span class="text-slate-500">// 網頁設定，如 &lt;title&gt; 標題</span></div>
+                        <div class="pl-4">&lt;body&gt; <span class="text-slate-500">// 使用者看得到的畫面範圍</span></div>
+                        <div class="pl-8 text-blue-400">&lt;h1&gt;歡迎來到美麗的阿里山&lt;/h1&gt; <span class="text-slate-500">// 主標題</span></div>
+                        <div class="pl-8 text-cyan-400">&lt;img src="圖片網址" alt="山景描述"&gt; <span class="text-slate-500">// 圖片單一標籤</span></div>
+                        <div class="pl-8 text-emerald-400">&lt;p&gt; <span class="text-slate-500">// 段落區塊開始</span></div>
+                        <div class="pl-12 text-purple-400">&lt;a href="超連結路徑"&gt;連結文字&lt;/a&gt; <span class="text-slate-500">// 段落內的超連結</span></div>
+                        <div class="pl-8 text-emerald-400">&lt;/p&gt; <span class="text-slate-500">// 段落區塊結束</span></div>
+                        <div class="pl-8 text-pink-400">&lt;ul&gt; <span class="text-slate-500">// 清單區塊開始</span></div>
+                        <div class="pl-12 text-pink-300">&lt;li&gt;項目內容&lt;/li&gt;</div>
+                        <div class="pl-8 text-pink-400">&lt;/ul&gt; <span class="text-slate-500">// 清單區塊結束</span></div>
+                        <div class="pl-8 text-amber-400">&lt;button&gt;點我為阿里山點讚！&lt;/button&gt; <span class="text-slate-500">// 互動按鈕</span></div>
+                        <div class="pl-4">&lt;/body&gt;</div>
+                        <div>&lt;/html&gt;</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 右欄：標籤說明與即時實作沙盒（佔 5 欄） -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- 標籤小字典卡片 -->
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-book text-emerald-500"></i>
+                        HTML 標籤速查辭典
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        
+                        <!-- h1 說明 -->
+                        <div class="flex gap-3 p-3 rounded-xl bg-blue-50/50 border border-blue-100">
+                            <span class="text-xs font-mono font-bold bg-blue-500 text-white h-6 w-12 rounded flex items-center justify-center shrink-0">h1</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-blue-900">最重要的大標題</h4>
+                                <p class="text-xs text-blue-700 mt-1 leading-relaxed">
+                                    h1 代表第 1 級標題，字體最大，在一個網頁中最好<strong>只出現一次</strong>（通常是網頁主題），有利於搜尋引擎（如 Google）了解網頁重點。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- p 說明 -->
+                        <div class="flex gap-3 p-3 rounded-xl bg-emerald-50/50 border border-emerald-100">
+                            <span class="text-xs font-mono font-bold bg-emerald-500 text-white h-6 w-12 rounded flex items-center justify-center shrink-0">p</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-emerald-900">段落文字 Paragraph</h4>
+                                <p class="text-xs text-emerald-700 mt-1 leading-relaxed">
+                                    最常用的文字標籤。它會自動在段落與段落之間產生垂直的間距，讓整篇文字看起來排版舒適、好閱讀。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- a 說明 -->
+                        <div class="flex gap-3 p-3 rounded-xl bg-purple-50/50 border border-purple-100">
+                            <span class="text-xs font-mono font-bold bg-purple-500 text-white h-6 w-12 rounded flex items-center justify-center shrink-0">a</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-purple-900">超連結 Anchor</h4>
+                                <p class="text-xs text-purple-700 mt-1 leading-relaxed">
+                                    超連結標籤，必須搭配 <code class="bg-purple-100 px-1 py-0.5 rounded font-mono text-[10px]">href="網址"</code> 屬性來指定點擊後要跳轉到哪裡去。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- img 說明 -->
+                        <div class="flex gap-3 p-3 rounded-xl bg-cyan-50/50 border border-cyan-100">
+                            <span class="text-xs font-mono font-bold bg-cyan-500 text-white h-6 w-12 rounded flex items-center justify-center shrink-0">img</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-cyan-900">圖片 Image</h4>
+                                <p class="text-xs text-cyan-700 mt-1 leading-relaxed">
+                                    單一標籤（沒有結尾標籤），用 <code class="bg-cyan-100 px-1 py-0.5 rounded font-mono text-[10px]">src="圖片網址"</code> 載入圖片，並用 <code class="bg-cyan-100 px-1 py-0.5 rounded font-mono text-[10px]">alt="描述"</code> 來做替代文字。
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- HTML 即時互動沙盒區 -->
+                <div class="bg-slate-950 text-slate-100 rounded-2xl p-6 shadow-xl border border-slate-800 relative">
+                    <div class="absolute -top-3 left-6 px-3 py-1 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-full text-xs font-semibold text-white flex items-center gap-1.5 shadow-md">
+                        <i class="fa-solid fa-flask"></i> 程式碼即時實驗室 (Sandbox)
+                    </div>
+
+                    <p class="text-xs text-slate-400 mt-2 mb-4 leading-relaxed">
+                        在下方黑色的編輯區內任意輸入或修改 HTML 標籤（比如可以試試寫 &lt;h1&gt;哈囉&lt;/h1&gt; 或 &lt;p&gt;這是一段話&lt;/p&gt;），下方的預覽框就會即時變動喔！
+                    </p>
+
+                    <!-- 編輯區 -->
+                    <div class="space-y-3">
+                        <label for="htmlInput" class="text-xs font-bold text-slate-400 flex justify-between items-center">
+                            <span>HTML 編輯區</span>
+                            <span class="text-[10px] text-slate-500">輸入修改後會即時在下方預覽</span>
+                        </label>
+                        <textarea id="htmlInput" rows="6" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 font-mono text-sm text-emerald-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-y" spellcheck="false">&lt;!-- 試試看修改這段代碼 --&gt;
+&lt;h1 class="text-xl font-bold text-indigo-600"&gt;🌲 我的第一個網頁森林&lt;/h1&gt;
+&lt;p class="text-slate-600 mt-2"&gt;
+  我正在學習 HTML！這是一個多麼神奇的標籤世界。
+&lt;/p&gt;
+&lt;button class="mt-3 px-4 py-1.5 bg-indigo-500 text-white text-xs font-semibold rounded hover:bg-indigo-600" onclick="alert('你成功觸發按鈕了！')"&gt;
+  點我互動
+&lt;/button&gt;</textarea>
+                    </div>
+
+                    <!-- 即時預覽區 -->
+                    <div class="mt-6 space-y-2">
+                        <div class="text-xs font-bold text-slate-400">即時效果預覽</div>
+                        <div id="sandboxPreview" class="bg-white text-slate-800 rounded-xl p-4 min-h-[120px] border border-slate-800 shadow-inner">
+                            <!-- JS 會把 textarea 的內容即時渲染進來 -->
+                        </div>
+                    </div>
+
+                    <!-- 貼心提醒 -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 text-[11px] text-slate-500 flex items-start gap-1.5">
+                        <i class="fa-solid fa-circle-info text-indigo-400 mt-0.5"></i>
+                        <span>提示：在編輯區內可以直接套用 Tailwind CSS 的 class 來幫元件進行顏色、排版的美化喔！</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- 【<footer>】語意化標籤，定義網頁最底部的頁尾區資訊 -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+            <p class="text-sm text-slate-500">
+                HTML 基礎學習網頁 &copy; 2026. 適合新手與學生的網頁標記學習工具。
+            </p>
+            <p class="text-xs text-slate-400">
+                點擊網頁上方的 <span class="text-indigo-600 font-semibold">標籤視覺標註</span> 開關，可以即時在左側看見網頁元件的骨架組成唷！
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================================================
+         【<script>】這是網頁的「指令碼區」，用來撰寫 JavaScript，
+         用來處理網頁中所有的互動行為，例如：點讚計數、切換標籤模式、沙盒即時預覽。
+         ======================================================================== -->
+    <script>
+        // ==========================================
+        // 初始化與事件監聽設定
+        // ==========================================
+        window.onload = function() {
+            // 網頁完全載入後，先執行一次沙盒渲染，讓初始內容呈現出來
+            renderSandbox();
+            
+            // 監聽沙盒輸入框的鍵盤輸入事件 (鍵盤彈起時即時渲染)
+            document.getElementById('htmlInput').addEventListener('keyup', renderSandbox);
+        }
+
+        // ==========================================
+        // 1. 標籤視覺化標註 - 開關切換功能
+        // ==========================================
+        const toggleLearnModeBtn = document.getElementById('toggleLearnModeBtn');
+        const mainContainer = document.getElementById('mainContainer');
+        const btnStatusText = document.getElementById('btnStatusText');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        // 當點擊上方的切換按鈕時執行
+        toggleLearnModeBtn.addEventListener('click', function() {
+            // 切換 .learn-mode 類別是否存在於主容器上
+            const isLearnMode = mainContainer.classList.toggle('learn-mode');
+            
+            if (isLearnMode) {
+                // 如果開啟了標註模式
+                btnStatusText.textContent = "已開啟";
+                toggleIcon.className = "fa-solid fa-toggle-on text-lg text-white";
+                toggleLearnModeBtn.className = "px-4 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold shadow hover:bg-indigo-700 transition duration-200 flex items-center gap-2";
+            } else {
+                // 如果關閉了標註模式
+                btnStatusText.textContent = "已關閉";
+                toggleIcon.className = "fa-solid fa-toggle-off text-lg text-slate-400";
+                toggleLearnModeBtn.className = "px-4 py-1.5 rounded-lg bg-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-400 transition duration-200 flex items-center gap-2";
+            }
+        });
+
+        // ==========================================
+        // 2. 阿里山點讚互動功能
+        // ==========================================
+        let likeCount = 128; // 預設讚數
+        const likeCounter = document.getElementById('likeCounter');
+
+        function handleButtonClick() {
+            // 讚數加 1
+            likeCount += 1;
+            
+            // 更新畫面上的 HTML 文字內容
+            likeCounter.innerHTML = `<i class="fa-solid fa-heart text-red-500 mr-1 animate-ping"></i> 感謝您的點讚！累積讚數：${likeCount}`;
+            
+            // 1.5 秒後把閃爍效果復原，保持平穩顯示
+            setTimeout(() => {
+                likeCounter.innerHTML = `<i class="fa-solid fa-heart text-red-500 mr-1"></i> 已經有 ${likeCount} 人點讚`;
+            }, 1500);
+        }
+
+        // ==========================================
+        // 3. 程式碼即時實驗室 (Sandbox) 渲染邏輯
+        // ==========================================
+        function renderSandbox() {
+            const codeInput = document.getElementById('htmlInput').value;
+            const previewArea = document.getElementById('sandboxPreview');
+            
+            // 將使用者在 textarea 輸入的純文字 HTML 解析成實際的 HTML 元件放入預覽區
+            previewArea.innerHTML = codeInput;
+        }
+    </script>
+</body>
+
+</html>
